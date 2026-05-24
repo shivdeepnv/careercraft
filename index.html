@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CareerCraft — AI-Powered Student Assessment & Learning Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F4F3EE;
+  --surface:#FFFFFF;
+  --surface2:#F9F8F5;
+  --border:#E4E2DA;
+  --border2:#D0CEC4;
+  --text:#1A1916;
+  --text2:#6B6960;
+  --text3:#9E9C94;
+  --purple:#4A3FD4;
+  --purple-light:#EEEDFC;
+  --purple-mid:#7B72E9;
+  --teal:#0E7A5A;
+  --teal-light:#E0F4EC;
+  --coral:#C94B2A;
+  --coral-light:#FAEDE8;
+  --amber:#9A6100;
+  --amber-light:#FDF0D5;
+  --green:#2E6B1F;
+  --green-light:#E8F5E2;
+  --red:#B02020;
+  --red-light:#FCEAEA;
+  --radius:10px;
+  --radius-lg:14px;
+  --shadow:0 1px 3px rgba(0,0,0,0.07),0 4px 12px rgba(0,0,0,0.04);
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+/* ── Shell ── */
+.shell{display:flex;height:100vh;overflow:hidden}
+/* ── Sidebar ── */
+.sidebar{width:220px;min-width:220px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:0}
+.sidebar-logo{padding:20px 18px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.sidebar-logo .icon{width:30px;height:30px;background:var(--purple);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px}
+.sidebar-logo .name{font-size:15px;font-weight:600;color:var(--text)}
+.sidebar-logo .tag{font-size:10px;color:var(--text3);margin-top:1px}
+.nav-section{padding:14px 12px 6px;font-size:10px;font-weight:600;letter-spacing:.08em;color:var(--text3);text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 14px;margin:1px 8px;border-radius:8px;cursor:pointer;font-size:13px;color:var(--text2);transition:all .15s;border:none;background:none;width:calc(100% - 16px);text-align:left}
+.nav-item i{font-size:16px;color:var(--text3)}
+.nav-item:hover{background:var(--surface2);color:var(--text)}
+.nav-item.active{background:var(--purple-light);color:var(--purple);font-weight:500}
+.nav-item.active i{color:var(--purple)}
+.nav-item .badge{margin-left:auto;font-size:10px;background:var(--purple);color:#fff;padding:1px 7px;border-radius:20px}
+.sidebar-bottom{margin-top:auto;padding:14px;border-top:1px solid var(--border)}
+.user-row{display:flex;align-items:center;gap:10px}
+.avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0}
+.user-row .uname{font-size:13px;font-weight:500;color:var(--text)}
+.user-row .urole{font-size:11px;color:var(--text3)}
+/* ── Main ── */
+.main{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:0 28px;height:52px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.topbar-title{font-size:14px;font-weight:600;color:var(--text)}
+.topbar-sub{font-size:12px;color:var(--text3);margin-top:1px}
+.topbar-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);background:none;cursor:pointer;color:var(--text2);font-size:15px}
+.icon-btn:hover{background:var(--surface2)}
+.content{padding:24px 28px;flex:1}
+/* ── Screen visibility ── */
+.screen{display:none}
+.screen.active{display:block}
+/* ── Reusable components ── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 22px;margin-bottom:14px}
+.card-title{font-size:13px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:6px;margin-bottom:14px}
+.card-title i{font-size:15px}
+.step-bar{display:flex;gap:6px;margin-bottom:18px}
+.step-seg{height:4px;border-radius:2px;flex:1}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 9px;border-radius:20px;font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;border:none;transition:all .15s;font-family:'DM Sans',sans-serif}
+.btn-primary{background:var(--purple);color:#fff}
+.btn-primary:hover{background:#3B31B8}
+.btn-ghost{background:none;border:1px solid var(--border2);color:var(--text2)}
+.btn-ghost:hover{background:var(--surface2)}
+.field-label{font-size:11px;color:var(--text2);font-weight:500;margin-bottom:5px}
+.field-box{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 11px;font-size:13px;color:var(--text);display:flex;align-items:center;justify-content:space-between}
+.field-box.placeholder{color:var(--text3)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.metric-row{display:grid;gap:12px;margin-bottom:16px}
+.metric-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;border-left-width:3px}
+.metric-card .ml{font-size:11px;color:var(--text2);margin-bottom:4px}
+.metric-card .mv{font-size:22px;font-weight:600;color:var(--text)}
+.metric-card .ms{font-size:11px;color:var(--text3);margin-top:3px}
+/* ── S1: Onboarding ── */
+#s1 .metric-row{grid-template-columns:1fr 1fr 1fr 1fr}
+.chip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.chip{border:1px solid var(--border2);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--text2);cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .15s}
+.chip i{font-size:14px}
+.chip.on{background:var(--purple-light);border-color:var(--purple-mid);color:var(--purple)}
+.chip.on i{color:var(--purple)}
+/* ── S2: Assessment ── */
+#s2 .metric-row{grid-template-columns:1fr 1fr 1fr}
+.q-domain{display:inline-flex;align-items:center;gap:5px;background:var(--teal-light);color:var(--teal);font-size:11px;padding:3px 10px;border-radius:20px;margin-bottom:12px;font-weight:500}
+.q-num-label{font-size:11px;color:var(--text3);margin-bottom:6px}
+.q-text{font-size:15px;font-weight:500;line-height:1.6;margin-bottom:18px;color:var(--text)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border:1px solid var(--border);border-radius:9px;cursor:pointer;font-size:13px;color:var(--text);line-height:1.4}
+.opt.chosen{border-color:var(--purple-mid);background:var(--purple-light);color:var(--purple);font-weight:500}
+.opt .circle{width:18px;height:18px;min-width:18px;border-radius:50%;border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;margin-top:1px;flex-shrink:0}
+.opt.chosen .circle{border-color:var(--purple);background:var(--purple)}
+.opt.chosen .circle::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff;display:block}
+.progress-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:12px 18px;margin-bottom:14px;display:flex;align-items:center;gap:14px}
+.ptrack{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.pfill{height:100%;background:var(--purple);border-radius:3px;width:40%}
+.timer-badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--text2);background:var(--surface2);padding:5px 10px;border-radius:20px;border:1px solid var(--border)}
+/* ── S3: Dashboard ── */
+#s3 .metric-row{grid-template-columns:1fr 1fr 1fr}
+.skill-bar-row{display:flex;align-items:center;gap:8px;margin-bottom:9px;font-size:12px}
+.skill-bar-row .sn{width:115px;color:var(--text2);text-align:right;flex-shrink:0}
+.strack{flex:1;height:8px;background:var(--surface2);border-radius:4px;overflow:hidden;border:1px solid var(--border)}
+.sfill{height:100%;border-radius:4px}
+.skill-bar-row .sp{width:30px;color:var(--text2);font-size:11px;font-family:'DM Mono',monospace}
+.course-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--border);border-radius:9px;margin-bottom:8px}
+.course-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.cname{font-size:13px;font-weight:500;color:var(--text);margin-bottom:2px}
+.cprov{font-size:11px;color:var(--text3)}
+.mentor-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:9px;margin-bottom:8px}
+.mname{font-size:13px;font-weight:500;color:var(--text);margin-bottom:1px}
+.mspec{font-size:11px;color:var(--text3)}
+.book-btn{margin-left:auto;font-size:11px;padding:5px 12px;border:1px solid var(--border2);border-radius:7px;background:none;cursor:pointer;color:var(--text2);font-family:'DM Sans',sans-serif}
+.book-btn:hover{background:var(--purple-light);color:var(--purple);border-color:var(--purple-mid)}
+.hist-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px;flex-shrink:0}
+/* ── S4: Admin ── */
+#s4 .metric-row{grid-template-columns:repeat(4,1fr)}
+.filter-bar{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:11px 16px;margin-bottom:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fsel{font-size:12px;border:1px solid var(--border);border-radius:7px;padding:5px 10px;background:var(--surface2);color:var(--text);display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.fsel:hover{border-color:var(--purple-mid);color:var(--purple)}
+.fsel i{font-size:13px;color:var(--text3)}
+.search-box{margin-left:auto;display:flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:7px;padding:5px 10px;background:var(--surface2);font-size:12px;color:var(--text3)}
+.table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:12px}
+thead tr{background:var(--surface2)}
+th{padding:9px 12px;text-align:left;font-weight:600;color:var(--text2);font-size:11px;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even){background:var(--surface2)}
+.score-pill{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:600;font-family:'DM Mono',monospace}
+.gap-tag{display:inline-block;padding:2px 7px;border-radius:20px;font-size:10px;background:var(--surface2);color:var(--text2);border:1px solid var(--border);margin:1px;white-space:nowrap}
+.action-link{color:var(--purple);font-size:11px;cursor:pointer;display:inline-flex;align-items:center;gap:3px;font-weight:500}
+.action-link:hover{text-decoration:underline}
+.pagination{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--surface);border-top:1px solid var(--border);font-size:12px;color:var(--text2)}
+.page-btns{display:flex;gap:4px}
+.page-btns span{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid var(--border);font-size:12px;color:var(--text2)}
+.page-btns span.active{background:var(--purple);color:#fff;border-color:var(--purple)}
+/* ── Breadcrumb ── */
+.breadcrumb{font-size:11px;color:var(--text3);margin-bottom:16px;display:flex;align-items:center;gap:5px}
+.breadcrumb i{font-size:11px}
+/* ── 2-col layout ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+</style>
+</head>
+<body>
+<div class="shell">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="icon"><i class="ti ti-topology-star-3"></i></div>
+      <div><div class="name">CareerCraft</div><div class="tag">Student Assessment & Learning</div></div>
+    </div>
+    <div class="nav-section">Student</div>
+    <button class="nav-item active" onclick="showScreen(1,this)"><i class="ti ti-user-circle"></i>Onboarding & Profile</button>
+    <button class="nav-item" onclick="showScreen(2,this)"><i class="ti ti-clipboard-list"></i>AI Assessment <span class="badge">New</span></button>
+    <button class="nav-item" onclick="showScreen(3,this)"><i class="ti ti-layout-dashboard"></i>Learning Dashboard</button>
+    <div class="nav-section">Admin</div>
+    <button class="nav-item" onclick="showScreen(4,this)"><i class="ti ti-chart-bar"></i>Analytics Portal</button>
+    <div class="sidebar-bottom">
+      <div class="user-row">
+        <div class="avatar" style="background:#EEEDFC;color:#4A3FD4">AK</div>
+        <div><div class="uname">Arjun Kumar</div><div class="urole">4th Sem · CSE</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <div class="main">
+    <!-- Top bar -->
+    <div class="topbar">
+      <div>
+        <div class="topbar-title" id="topbar-title">Onboarding & Profile Setup</div>
+        <div class="topbar-sub" id="topbar-sub">Step 2 of 4 — Programme details</div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn"><i class="ti ti-bell"></i></button>
+        <button class="icon-btn"><i class="ti ti-settings"></i></button>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- ══════════════════════════════════════
+           SCREEN 1 — Onboarding & Profile
+      ══════════════════════════════════════ -->
+      <div id="s1" class="screen active">
+        <div class="breadcrumb"><i class="ti ti-home"></i> Home <i class="ti ti-chevron-right"></i> Profile setup</div>
+        <div class="step-bar">
+          <div class="step-seg" style="background:var(--teal)"></div>
+          <div class="step-seg" style="background:var(--purple)"></div>
+          <div class="step-seg" style="background:var(--border)"></div>
+          <div class="step-seg" style="background:var(--border)"></div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-card" style="border-left-color:var(--purple)"><div class="ml">Current step</div><div class="mv" style="font-size:16px;color:var(--purple)">2 / 4</div><div class="ms">Programme details</div></div>
+          <div class="metric-card" style="border-left-color:var(--teal)"><div class="ml">Profile complete</div><div class="mv" style="color:var(--teal)">50%</div><div class="ms">2 steps remaining</div></div>
+          <div class="metric-card" style="border-left-color:var(--amber)"><div class="ml">Assessment attempts</div><div class="mv">1</div><div class="ms">Sem 3 — Score: 63</div></div>
+          <div class="metric-card" style="border-left-color:var(--text3)"><div class="ml">Institution</div><div class="mv" style="font-size:13px;padding-top:4px">NMAMIT</div><div class="ms">Verified</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><i class="ti ti-user" style="color:var(--purple)"></i>Personal & academic details</div>
+          <div class="grid2">
+            <div><div class="field-label">Full name</div><div class="field-box">Arjun Kumar</div></div>
+            <div><div class="field-label">Roll number</div><div class="field-box" style="font-family:'DM Mono',monospace">21CS042</div></div>
+          </div>
+          <div class="grid2">
+            <div><div class="field-label">Branch / department</div><div class="field-box">Computer Science &amp; Engg. <i class="ti ti-chevron-down" style="color:var(--text3);font-size:13px"></i></div></div>
+            <div><div class="field-label">Current semester</div><div class="field-box">4th Semester <i class="ti ti-chevron-down" style="color:var(--text3);font-size:13px"></i></div></div>
+          </div>
+          <div class="grid2">
+            <div><div class="field-label">Institution</div><div class="field-box">NMAM Institute of Technology <i class="ti ti-chevron-down" style="color:var(--text3);font-size:13px"></i></div></div>
+            <div><div class="field-label">CGPA (current)</div><div class="field-box">7.8</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><i class="ti ti-sparkles" style="color:var(--amber)"></i>Areas of interest <span style="font-size:11px;font-weight:400;color:var(--text3);margin-left:4px">Select all that apply</span></div>
+          <div class="chip-grid">
+            <div class="chip on"><i class="ti ti-code"></i>Software dev</div>
+            <div class="chip on"><i class="ti ti-brain"></i>Machine learning</div>
+            <div class="chip"><i class="ti ti-shield-lock"></i>Cybersecurity</div>
+            <div class="chip"><i class="ti ti-cloud"></i>Cloud &amp; DevOps</div>
+            <div class="chip on"><i class="ti ti-chart-dots"></i>Data science</div>
+            <div class="chip"><i class="ti ti-device-mobile"></i>Mobile dev</div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:10px">
+          <button class="btn btn-ghost">Back</button>
+          <button class="btn btn-primary" onclick="showScreen(2,document.querySelectorAll('.nav-item')[1])">Continue to assessment <i class="ti ti-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════
+           SCREEN 2 — AI Assessment
+      ══════════════════════════════════════ -->
+      <div id="s2" class="screen">
+        <div class="breadcrumb"><i class="ti ti-home"></i> Home <i class="ti ti-chevron-right"></i> Assessment <i class="ti ti-chevron-right"></i> Core CS theory</div>
+        <div class="progress-wrap">
+          <span style="font-size:12px;color:var(--text2);font-weight:500">Progress</span>
+          <div class="ptrack"><div class="pfill"></div></div>
+          <span style="font-size:12px;color:var(--text2);white-space:nowrap">Question 10 of 25</span>
+          <div class="timer-badge"><i class="ti ti-clock" style="font-size:14px"></i>18:42 left</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 168px;gap:14px">
+          <div>
+            <div class="q-domain"><i class="ti ti-binary-tree" style="font-size:12px"></i>Data structures</div>
+            <div class="card" style="margin-bottom:14px">
+              <div class="q-num-label">Question 10 of 25</div>
+              <div class="q-text">Which data structure gives the best average-case time complexity for lookup in an unordered collection of 10,000 student IDs?</div>
+              <div class="opts">
+                <div class="opt"><div class="circle"></div>Binary search tree (BST)</div>
+                <div class="opt chosen"><div class="circle"></div>Hash table</div>
+                <div class="opt"><div class="circle"></div>Sorted array with binary search</div>
+                <div class="opt"><div class="circle"></div>Linked list with linear scan</div>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between">
+              <button class="btn btn-ghost"><i class="ti ti-arrow-left"></i> Previous</button>
+              <button class="btn btn-primary">Next question <i class="ti ti-arrow-right"></i></button>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div class="card" style="padding:12px 14px;margin-bottom:0">
+              <div style="font-size:10px;color:var(--text3);margin-bottom:3px">Section</div>
+              <div style="font-size:13px;font-weight:500">Core CS theory</div>
+            </div>
+            <div class="card" style="padding:12px 14px;margin-bottom:0">
+              <div style="font-size:10px;color:var(--text3);margin-bottom:3px">Answered</div>
+              <div style="font-size:13px;font-weight:500">9 / 25</div>
+            </div>
+            <div class="card" style="padding:12px 14px;margin-bottom:0">
+              <div style="font-size:10px;color:var(--text3);margin-bottom:3px">Skipped</div>
+              <div style="font-size:13px;font-weight:500">1</div>
+            </div>
+            <div class="card" style="padding:12px 14px;margin-bottom:0">
+              <div style="font-size:10px;color:var(--text3);margin-bottom:3px">Difficulty</div>
+              <div style="font-size:13px;font-weight:500;color:var(--amber)">Intermediate</div>
+            </div>
+            <div class="card" style="padding:12px 14px;margin-bottom:0">
+              <div style="font-size:10px;color:var(--text3);margin-bottom:3px">Attempt</div>
+              <div style="font-size:13px;font-weight:500">2nd (Sem 4)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════
+           SCREEN 3 — Learning Dashboard
+      ══════════════════════════════════════ -->
+      <div id="s3" class="screen">
+        <div class="breadcrumb"><i class="ti ti-home"></i> Home <i class="ti ti-chevron-right"></i> My learning path</div>
+        <div class="metric-row">
+          <div class="metric-card" style="border-left-color:var(--purple)"><div class="ml">Suitability score</div><div class="mv" style="color:var(--purple)">74 <span style="font-size:14px;color:var(--text3)">/ 100</span></div><div class="ms">↑ 11 pts from Sem 3</div></div>
+          <div class="metric-card" style="border-left-color:var(--teal)"><div class="ml">Courses in progress</div><div class="mv" style="color:var(--teal)">3</div><div class="ms">2 due this month</div></div>
+          <div class="metric-card" style="border-left-color:var(--amber)"><div class="ml">Skill gaps identified</div><div class="mv" style="color:var(--amber)">4</div><div class="ms">Highest: Algorithms</div></div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-title"><i class="ti ti-chart-radar" style="color:var(--amber)"></i>Skill gap analysis</div>
+            <div class="skill-bar-row"><div class="sn">Data structures</div><div class="strack"><div class="sfill" style="width:80%;background:var(--teal)"></div></div><div class="sp">80%</div></div>
+            <div class="skill-bar-row"><div class="sn">Algorithms</div><div class="strack"><div class="sfill" style="width:38%;background:var(--coral)"></div></div><div class="sp">38%</div></div>
+            <div class="skill-bar-row"><div class="sn">ML fundamentals</div><div class="strack"><div class="sfill" style="width:55%;background:var(--amber)"></div></div><div class="sp">55%</div></div>
+            <div class="skill-bar-row"><div class="sn">System design</div><div class="strack"><div class="sfill" style="width:28%;background:var(--coral)"></div></div><div class="sp">28%</div></div>
+            <div class="skill-bar-row"><div class="sn">Python / SQL</div><div class="strack"><div class="sfill" style="width:72%;background:var(--teal)"></div></div><div class="sp">72%</div></div>
+            <div style="border-top:1px solid var(--border);padding-top:12px;margin-top:4px">
+              <div style="font-size:11px;font-weight:600;color:var(--text2);margin-bottom:8px">Assessment history</div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2);margin-bottom:5px"><span class="hist-dot" style="background:var(--border2)"></span>Sem 3 — Score: 63</div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--purple);font-weight:500"><span class="hist-dot" style="background:var(--purple)"></span>Sem 4 — Score: 74 (current)</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title"><i class="ti ti-users" style="color:var(--purple)"></i>Matched mentors</div>
+            <div class="mentor-row"><div class="avatar" style="background:#E6F1FB;color:#0C447C">DR</div><div><div class="mname">Dr. Riya Menon</div><div class="mspec">ML · NITK Surathkal</div></div><button class="book-btn">Book slot</button></div>
+            <div class="mentor-row"><div class="avatar" style="background:var(--teal-light);color:var(--teal)">PS</div><div><div class="mname">Prateek Sharma</div><div class="mspec">Algorithms · Industry</div></div><button class="book-btn">Book slot</button></div>
+            <div class="mentor-row"><div class="avatar" style="background:var(--coral-light);color:var(--coral)">AV</div><div><div class="mname">Ananya Varma</div><div class="mspec">System design · Google</div></div><button class="book-btn">Book slot</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><i class="ti ti-books" style="color:var(--teal)"></i>Recommended learning path</div>
+          <div class="course-row"><div class="course-icon" style="background:var(--teal-light)"><i class="ti ti-binary-tree" style="color:var(--teal)"></i></div><div><div class="cname">Algorithms &amp; complexity</div><div class="cprov">NPTEL · 8 weeks · Free</div></div><span class="tag" style="background:var(--coral-light);color:var(--coral);margin-left:auto">High priority</span></div>
+          <div class="course-row"><div class="course-icon" style="background:var(--purple-light)"><i class="ti ti-brain" style="color:var(--purple)"></i></div><div><div class="cname">ML foundations with Python</div><div class="cprov">Coursera · 6 weeks · Paid</div></div><span class="tag" style="background:var(--amber-light);color:var(--amber);margin-left:auto">Medium priority</span></div>
+          <div class="course-row"><div class="course-icon" style="background:#E6F1FB"><i class="ti ti-server-2" style="color:#185FA5"></i></div><div><div class="cname">System design for interviews</div><div class="cprov">Udemy · Self-paced</div></div><span class="tag" style="background:var(--amber-light);color:var(--amber);margin-left:auto">Medium priority</span></div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════
+           SCREEN 4 — Admin Analytics
+      ══════════════════════════════════════ -->
+      <div id="s4" class="screen">
+        <div class="breadcrumb"><i class="ti ti-home"></i> Admin <i class="ti ti-chevron-right"></i> Analytics portal</div>
+        <div class="metric-row">
+          <div class="metric-card" style="border-left-color:var(--purple)"><div class="ml">Total assessments</div><div class="mv">1,248</div><div class="ms">Across all branches</div></div>
+          <div class="metric-card" style="border-left-color:var(--teal)"><div class="ml">Avg suitability score</div><div class="mv" style="color:var(--teal)">68.4</div><div class="ms">↑ 3.2 pts vs last sem</div></div>
+          <div class="metric-card" style="border-left-color:var(--coral)"><div class="ml">Students at risk</div><div class="mv" style="color:var(--coral)">147</div><div class="ms">Score below 50</div></div>
+          <div class="metric-card" style="border-left-color:var(--amber)"><div class="ml">Top skill deficiency</div><div class="mv" style="font-size:14px;padding-top:4px">Algorithms</div><div class="ms">412 students flagged</div></div>
+        </div>
+
+        <div class="filter-bar">
+          <span style="font-size:12px;font-weight:600;color:var(--text2);margin-right:2px"><i class="ti ti-adjustments-horizontal" style="font-size:13px;vertical-align:-1px"></i> Filters:</span>
+          <div class="fsel"><i class="ti ti-building"></i>Branch: CSE <i class="ti ti-chevron-down"></i></div>
+          <div class="fsel"><i class="ti ti-calendar"></i>Date: May 2026 <i class="ti ti-chevron-down"></i></div>
+          <div class="fsel"><i class="ti ti-chart-bar"></i>Score: 50–80 <i class="ti ti-chevron-down"></i></div>
+          <div class="fsel"><i class="ti ti-alert-triangle"></i>Skill gap: Algorithms <i class="ti ti-chevron-down"></i></div>
+          <div class="fsel"><i class="ti ti-school"></i>Semester: 4th <i class="ti ti-chevron-down"></i></div>
+          <div class="search-box"><i class="ti ti-search" style="font-size:13px"></i> Search name / roll…</div>
+          <button class="btn btn-ghost" style="font-size:12px;padding:5px 12px"><i class="ti ti-download"></i>Export CSV</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student <i class="ti ti-selector"></i></th>
+                <th>Roll no.</th>
+                <th>Branch</th>
+                <th>Semester</th>
+                <th>Assessment date <i class="ti ti-selector"></i></th>
+                <th>Score <i class="ti ti-selector"></i></th>
+                <th>Top skill deficiencies</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="font-weight:600">Arjun Kumar</td><td style="font-family:'DM Mono',monospace;color:var(--text2)">21CS042</td><td>CSE</td><td style="color:var(--text2)">4th</td><td style="color:var(--text2)">12 May 2026</td><td><span class="score-pill" style="background:var(--amber-light);color:var(--amber)">74</span></td><td><span class="gap-tag">Algorithms</span><span class="gap-tag">System design</span></td><td><span class="action-link"><i class="ti ti-external-link"></i>View path</span></td></tr>
+              <tr><td style="font-weight:600">Priya Nair</td><td style="font-family:'DM Mono',monospace;color:var(--text2)">21CS019</td><td>CSE</td><td style="color:var(--text2)">5th</td><td style="color:var(--text2)">10 May 2026</td><td><span class="score-pill" style="background:var(--green-light);color:var(--green)">88</span></td><td><span class="gap-tag">ML fundamentals</span></td><td><span class="action-link"><i class="ti ti-external-link"></i>View path</span></td></tr>
+              <tr><td style="font-weight:600">Rohan Desai</td><td style="font-family:'DM Mono',monospace;color:var(--text2)">21CS087</td><td>CSE</td><td style="color:var(--text2)">4th</td><td style="color:var(--text2)">08 May 2026</td><td><span class="score-pill" style="background:var(--red-light);color:var(--red)">42</span></td><td><span class="gap-tag">Algorithms</span><span class="gap-tag">DBMS</span><span class="gap-tag">OS</span></td><td><span class="action-link"><i class="ti ti-external-link"></i>View path</span></td></tr>
+              <tr><td style="font-weight:600">Sneha Rao</td><td style="font-family:'DM Mono',monospace;color:var(--text2)">21CS055</td><td>CSE</td><td style="color:var(--text2)">5th</td><td style="color:var(--text2)">05 May 2026</td><td><span class="score-pill" style="background:var(--green-light);color:var(--green)">91</span></td><td><span class="gap-tag">System design</span></td><td><span class="action-link"><i class="ti ti-external-link"></i>View path</span></td></tr>
+              <tr><td style="font-weight:600">Vikram Iyer</td><td style="font-family:'DM Mono',monospace;color:var(--text2)">21CS031</td><td>CSE</td><td style="color:var(--text2)">4th</td><td style="color:var(--text2)">02 May 2026</td><td><span class="score-pill" style="background:var(--amber-light);color:var(--amber)">61</span></td><td><span class="gap-tag">Algorithms</span><span class="gap-tag">Python</span></td><td><span class="action-link"><i class="ti ti-external-link"></i>View path</span></td></tr>
+            </tbody>
+          </table>
+          <div class="pagination">
+            <span>Showing 1–5 of 312 students</span>
+            <div class="page-btns">
+              <span><i class="ti ti-chevron-left" style="font-size:12px"></i></span>
+              <span class="active">1</span><span>2</span><span>3</span><span>…</span><span>63</span>
+              <span><i class="ti ti-chevron-right" style="font-size:12px"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /shell -->
+
+<script>
+const titles=[
+  ['Onboarding & Profile Setup','Step 2 of 4 — Programme details'],
+  ['AI Assessment Interface','Sem 4 · Core CS Theory · Question 10 of 25'],
+  ['Learning Path Dashboard','Arjun Kumar · CSE · 4th Semester'],
+  ['Admin Analytics Portal','Filtered: CSE · May 2026 · Score 50–80']
+];
+function showScreen(n,el){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  el.classList.add('active');
+  document.getElementById('topbar-title').textContent=titles[n-1][0];
+  document.getElementById('topbar-sub').textContent=titles[n-1][1];
+}
+</script>
+</body>
+</html>
